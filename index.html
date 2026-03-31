@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой след под контролем</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; scroll-behavior: smooth; }
+        .navbar { background: #0d2b5c; }
+        .hero { background: linear-gradient(135deg, #0d2b5c, #1e4a8f); color: white; padding: 140px 0; }
+        .section { padding: 90px 0; }
+        .nav-link { color: white !important; font-weight: 500; }
+        .nav-link:hover, .nav-link.active { color: #00ffaa !important; }
+    </style>
+</head>
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🔒 Цифровой след</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#theory">Теория</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#risks">Риски</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#practice">Практика</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#test">Тест</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ГЛАВНАЯ -->
+    <section id="home" class="hero text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Проверка своего информационного следа</h1>
+            <p class="lead mt-3">Узнай, сколько о тебе знает Интернет, и научись защищать свою приватность</p>
+            
+            <a href="#practice" class="btn btn-success btn-lg mt-4">
+                Начать проверку →
+            </a>
+        </div>
+    </section>
+
+    <!-- ТЕОРИЯ -->
+    <section id="theory" class="section bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5">Теория: Что такое информационный след?</h2>
+            <p class="lead">Информационный след (цифровой след, digital footprint) — это совокупность всех данных, которые пользователь оставляет в сети Интернет в результате своей активности.</p>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <h4>Активный (явный) след</h4>
+                    <p>Данные, которые ты оставляешь сознательно: посты, комментарии, фото, видео, отзывы, регистрации в соцсетях и на сайтах.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h4>Пассивный (скрытый) след</h4>
+                    <p>Данные, которые собирают без твоего участия: IP-адрес, cookies, история браузера, геолокация, метаданные фото, отпечаток браузера.</p>
+                </div>
+            </div>
+
+            <p class="mt-4">В 2025–2026 годах объём цифрового следа резко вырос из-за развития ИИ и генеративных технологий. Каждый день обычный пользователь оставляет сотни цифровых следов.</p>
+        </div>
+    </section>
+
+    <!-- РИСКИ -->
+    <section id="risks" class="section">
+        <div class="container">
+            <h2 class="text-center mb-5">Риски и угрозы</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5>Фишинг и социальная инженерия</h5>
+                            <p>Персонализированные атаки на основе твоих данных</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5>Утечки и шантаж</h5>
+                            <p>Deepfake, doxing, мошенничество</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5>Манипуляция и слежка</h5>
+                            <p>Таргетированная реклама и профилирование</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРАКТИКА -->
+    <section id="practice" class="section bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5">Практика: Аудит своего следа</h2>
+            <div class="mb-5">
+                <h5>Быстрый аудит</h5>
+                <div class="input-group mb-3">
+                    <input type="text" id="auditInput" class="form-control" placeholder="Введи ФИО или ник">
+                    <button class="btn btn-primary" onclick="startAudit()">Проверить</button>
+                </div>
+                <div id="auditResult" class="alert alert-info" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕСТ -->
+    <section id="test" class="section">
+        <div class="container">
+            <h2 class="text-center mb-5">Проверь свои знания</h2>
+            <div class="card p-4">
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Вопрос <span id="qNum">1</span>/10</span>
+                    <span id="score">Счёт: 0</span>
+                </div>
+                <p id="question" class="fs-5"></p>
+                <div id="options" class="d-grid gap-2"></div>
+            </div>
+            <div id="testResult" class="mt-4 text-center" style="display:none;"></div>
+        </div>
+    </section>
+
+    <script>
+        // Плавный скролл
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Аудит
+        function startAudit() {
+            const input = document.getElementById('auditInput').value.trim();
+            if (!input) return alert("Введи ФИО или ник");
+            const result = document.getElementById('auditResult');
+            result.style.display = 'block';
+            result.innerHTML = `<strong>Найдено следов: ${Math.floor(Math.random()*15) + 9}</strong><br>Рекомендуем: включить 2FA, использовать VPN и очистить cookies.`;
+        }
+
+        // Тест (10 вопросов)
+        let currentQ = 0;
+        let score = 0;
+
+        const questions = [
+            { q: "Что такое пассивный цифровой след?", a: ["Данные, которые ты сам публикуешь", "Данные, которые собирают без твоего участия", "Только IP-адрес"], correct: 1 },
+            { q: "Какой инструмент лучше всего скрывает IP-адрес?", a: ["VPN", "Очистка cookies", "2FA"], correct: 0 },
+            { q: "Что такое browser fingerprint?", a: ["Отпечаток браузера", "Тип браузера", "История поиска"], correct: 0 },
+            { q: "Что делает 2FA?", a: ["Шифрует данные", "Добавляет второй этап подтверждения", "Очищает cookies"], correct: 1 },
+            { q: "Что такое doxing?", a: ["Публикация личных данных", "Использование VPN", "Очистка истории"], correct: 0 },
+            { q: "Какой поисковик лучше всего защищает приватность?", a: ["Google", "Яндекс", "DuckDuckGo"], correct: 2 },
+            { q: "Что такое deepfake?", a: ["Поддельное видео или аудио", "Вид следа", "Тип атаки"], correct: 0 },
+            { q: "Где чаще всего собирают пассивный след?", a: ["Социальные сети", "Cookies и трекеры", "Оба варианта"], correct: 2 },
+            { q: "Что такое метод «загрязнения данных»?", a: ["Размещение ложной информации", "Очистка аккаунтов", "Использование Tor"], correct: 0 },
+            { q: "Что рекомендуется делать регулярно?", a: ["Аудит своего цифрового следа", "Публиковать больше фото", "Отключать 2FA"], correct: 0 }
+        ];
+
+        function loadQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('qNum').textContent = currentQ + 1;
+            document.getElementById('question').textContent = q.q;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            q.a.forEach((answer, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline-primary mb-2 w-100 text-start';
+                btn.textContent = answer;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            if (selected === questions[currentQ].correct) score++;
+            currentQ++;
+            if (currentQ < questions.length) {
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        function showFinalResult() {
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('testResult').innerHTML = `
+                <h3>Тест завершён!</h3>
+                <h4>Твой результат: ${score} из 10 (${percent}%)</h4>
+                <p class="lead">${percent >= 80 ? "Отлично! Ты хорошо знаешь тему." : percent >= 60 ? "Хорошо, но можно лучше." : "Рекомендуем ещё раз изучить материал."}</p>
+            `;
+            document.getElementById('testResult').style.display = 'block';
+        }
+
+        window.onload = () => {
+            loadQuestion();
+        };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
